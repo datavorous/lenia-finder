@@ -4,5 +4,6 @@
 __pycache__/
 *.py[cod]
 .venv/
-archive/
-runs/
+old/archive/
+old/runs/
+old/dist/

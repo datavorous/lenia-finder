@@ -1,59 +1,26 @@
 # lenia-finder
 
-This project searches for patterns in a Lenia cellular automaton with three channels. It generates configurations. It simulates each one and scores its behavior. The scores guide the next search step. The simulator and mathematical search work without an image model. Text search and visual diversity search use MobileCLIP2-S2.
+Two parts:
 
-The code has four parts:
+- [`live/`](live/README.md) — the Lenia simulator in use today
+- [`old/`](old/README.md) — the archived evolutionary-search project
 
-- `simulation/` runs Lenia.
-- `evaluation/` measures trajectories and image similarity.
-- `search/` proposes configurations.
-- `experiments/` screens archives and makes visualizations.
-
-Run the commands below from the repository root.
-
-## Install
-
-Use Python 3.10–3.12.
+## Live
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+cd live
+./lenia.sh                    # live 128x128 demo window
+./lenia.sh circium            # choose a creature: orbium | scutium | circium
+./lenia.sh orbium 0.16        # detuned rule: mean, then width, then dt
 ```
 
-Install `requirements-visual.txt` for visual searches. On NVIDIA Linux, install a CUDA build of JAX that matches your driver. The recorded runs used `jax[cuda12]==0.4.38`.
+One python file (`live/lenia.py`) with the presets hardcoded in it, and one
+runner. No interactivity: every value comes from command-line arguments.
 
-## Run
+## Old
 
-Search for the original text target:
-
-```bash
-python -m search.target "a biological cell under the microscope" \
-  --encoder mobileclip2-s2 --device cuda:0 --iterations 1000 \
-  --population 16 --simulation-batch 16 --inference-batch 128 \
-  --output runs/cell
-```
-
-Visual diversity search:
-
-```bash
-python -m search.illumination --archive-size 5000 --children 32 \
-  --iterations 10000 --output runs/illumination
-```
-
-Screen the saved archive of 5,000 configurations. Then search around its candidates:
-
-```bash
-ARCHIVE=archive/runs/vast-59037478/illumination-s2
-python -m experiments.screen_soliton_archive "$ARCHIVE" runs/screen --stages 500,1000,5000
-python -m search.behavior "$ARCHIVE" runs/screen/stage-05000.csv \
-  runs/neighborhood --phase neighborhood --evaluations 500000
-```
-
-`search.behavior` also accepts `--phase qd` and `--phase random`. Use `python -m <module> --help` for other options. Searches save checkpoints in their output directories. Add `--resume` to continue a visual search. These examples require substantial GPU time.
-
-## Saved runs
-
-The local `archive/` directory contains completed runs, checkpoints, videos, and source snapshots. Git ignores this directory. Git also ignores new results in `runs/`.
-
-Lenia dynamics and seed patterns come from [LeniaBreeder](https://leniabreeder.github.io/) through [ASAL](https://github.com/SakanaAI/asal). The visual search methods adapt ASAL. Numerical screening draws on Hamon et al. and CARL. The original source checkouts are in `archive/upstream/`.
+The original project: evolutionary search for Lenia solitons (text-prompt
+search, visual diversity search, quality-diversity screening) with its engine,
+evaluation, experiments, tests, docs, run archive, and virtualenv. Nothing
+there is needed to run the live simulator. Run its commands from inside
+`old/`.
