@@ -1,26 +1,26 @@
-# lenia-finder
+# Lenia Finder
 
-Two parts:
+Code accompanying **Design and Simulation of Zero Player Games**. The repository has two parts:
 
-- [`live/`](live/README.md) — the Lenia simulator in use today
-- [`old/`](old/README.md) — the archived evolutionary-search project
+| Directory | Purpose |
+| --- | --- |
+| [`old/`](old/README.md) | Three channel Lenia simulation, configuration search, screening, verification, and saved presets used in the report. |
+| [`live/`](live/README.md) | Small single channel Lenia demonstration for exploring a few familiar patterns. |
 
-## Live
+## Replay the verified patterns
+
+The seven configurations shown in the report are included in [`old/simulation/presets.json`](old/simulation/presets.json). To list and replay them:
 
 ```bash
-cd live
-./lenia.sh                    # live 128x128 demo window
-./lenia.sh circium            # choose a creature: orbium | scutium | circium
-./lenia.sh orbium 0.16        # detuned rule: mean, then width, then dt
+cd old
+uv run sim.py --list
+uv run sim.py mover
 ```
 
-One python file (`live/lenia.py`) with the presets hardcoded in it, and one
-runner. No interactivity: every value comes from command-line arguments.
+The `mover` preset is the comet shaped configuration discussed in the report. `sim.py` also accepts `--save` to write an animation; run `uv run sim.py --help` for options. The simulation uses NumPy and Matplotlib and does not need the search dependencies.
 
-## Old
+## Reproduce the search workflow
 
-The original project: evolutionary search for Lenia solitons (text-prompt
-search, visual diversity search, quality-diversity screening) with its engine,
-evaluation, experiments, tests, docs, run archive, and virtualenv. Nothing
-there is needed to run the live simulator. Run its commands from inside
-`old/`.
+The research modules live under `old/simulation/`, `old/evaluation/`, `old/search/`, and `old/experiments/`. Start with the [research code guide](old/README.md) for installation and commands. The full visual search requires a compatible GPU and its additional dependencies. Large run archives and generated media are not stored in Git; the code can create new runs, while the seven verified parameter sets are bundled for replay.
+
+The lightweight demonstration in `live/` is a separate, single channel simulator. Its presets are not the seven verified configurations from the report.
